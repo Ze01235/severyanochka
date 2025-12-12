@@ -173,7 +173,7 @@ $this->title = 'Стол заказов';
                                     <p class="font-bold text-xl"><?= Html::encode($order->id) ?></p>
                                     <div class="flex items-center gap-3">
                                         <img src="<?= Url::to('@web/images/avatar.png') ?>" alt="Профиль">
-                                        <p><?= Html::encode($order->user->name ?? $order->full_name ?? 'Клиент') ?></p>
+                                        <p><?= Html::encode($order->cart->user->first_name ?? 'Клиент') ?></p>
                                     </div>
                                 </div>
 

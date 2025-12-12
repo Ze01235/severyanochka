@@ -119,10 +119,10 @@ $this->title = $product->title;
                     </div>
                 <?php endif; ?>
 
-                <button class="btn-primary rounded flex items-center text-white text-xl py-3 px-4 w-full">
+                <a href="<?= Url::to(['cart/add', 'id' => $product->id]) ?>" class="btn-primary rounded flex items-center text-white text-xl py-3 px-4 w-full">
                     <img src="<?= Url::to('@web/images/shopping-cart-white.png') ?>" alt="В корзину" class="w-8 h-8">
                     <span class="flex-1 text-center text-2xl">В корзину</span>
-                </button>
+                </a>
 
                 <div class="flex items-center justify-center gap-3">
                     <img src="<?= Url::to('@web/images/smile.png') ?>" alt="Бонусы">

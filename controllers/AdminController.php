@@ -19,7 +19,6 @@ class AdminController extends Controller
         }
 
         $query = Order::find()
-            ->where(['user_id' => Yii::$app->user->identity->id])
             ->with([
                 'cart.cartItems',
                 'cart.cartItems.product'
@@ -31,7 +30,6 @@ class AdminController extends Controller
 
         $datesWithOrders = Order::find()
             ->select('date_of_order, COUNT(*) as count')
-            ->where(['user_id' => Yii::$app->user->identity->id])
             ->andWhere(['>=', 'date_of_order', date('Y-m-d', strtotime('-7 days'))])
             ->groupBy('date_of_order')
             ->asArray()

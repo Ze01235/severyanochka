@@ -76,6 +76,14 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         <div class="flex items-center gap-5">
             <?php if (!Yii::$app->user->isGuest): ?>
                 <div class="flex items-center gap-5 text-[#414141]">
+                    <?php if (!Yii::$app->user->isGuest && Yii::$app->user->identity->is_admin == 1): ?>
+                        <a href="<?= Url::to(['admin/index']) ?>" class="hidden md:block lg:block">
+                            <div class="flex flex-col items-center cursor-pointer hover:text-[#FF6633] transition-colors">
+                                <img src="<?= Url::to('@web/images/orders.png') ?>" alt="Заказы"/>
+                                <p class="text-sm">Стол заказов</p>
+                            </div>
+                        </a>
+                    <?php endif; ?>
                     <a href="<?= Url::to(['order/index']) ?>" class="hidden md:block lg:block">
                         <div class="flex flex-col items-center cursor-pointer hover:text-[#FF6633] transition-colors">
                             <img src="<?= Url::to('@web/images/orders.png') ?>" alt="Заказы"/>
